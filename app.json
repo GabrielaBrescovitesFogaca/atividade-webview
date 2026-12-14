@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "expo-teste",
-    "slug": "expo-teste",
+    "name": "atividade-webview",
+    "slug": "atividade-webview",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",

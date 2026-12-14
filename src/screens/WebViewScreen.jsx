@@ -12,10 +12,10 @@ const ALLOWED_DOMAINS = [
 ];
 
 // Verifica se a URL de destino pertence a um domínio permitido.
-// Só aceita HTTPS (exceto about:blank / data:text/html usados internamente).
+// Só aceita HTTPS (exceto about:blank, página vazia usada internamente pela WebView).
 function isAllowedUrl(url) {
     if (!url) return false;
-    if (url.startsWith("about:blank") || url.startsWith("data:text/html")) {
+    if (url === "about:blank") {
         return true;
     }
     if (!url.startsWith("https://")) return false;
@@ -66,7 +66,7 @@ export default function WebViewScreen({ uri, allowJs = true }) {
                 style={styles.webview}
                 // Só permite esquemas seguros; o controle fino por domínio é feito
                 // em onShouldStartLoadWithRequest.
-                originWhitelist={["https://*", "about:blank", "data:text/html*"]}
+                originWhitelist={["https://*", "about:blank"]}
                 onShouldStartLoadWithRequest={handleShouldStartLoadWithRequest}
                 // Restrição de JavaScript: controlada por página (ver App.js).
                 javaScriptEnabled={allowJs}
